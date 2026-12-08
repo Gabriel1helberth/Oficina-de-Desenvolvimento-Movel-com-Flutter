@@ -1,7 +1,12 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:cerradovivo/pages/especies_page.dart';
 
 class HomePage extends StatelessWidget {
   const HomePage({super.key});
+
+  void _abrir(BuildContext context, Widget pagina) {
+    Navigator.push(context, MaterialPageRoute(builder: (_) => pagina));
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -26,6 +31,12 @@ class HomePage extends StatelessWidget {
                 style: Theme.of(context).textTheme.bodyMedium,
                 textAlign: TextAlign.center,
               ),
+              const Spacer(),
+              FilledButton.icon(
+                onPressed: () => _abrir(context, const EspeciesPage()),
+                icon: const Icon(Icons.search),
+                label: const Text('Explorar Espécies'),
+              )
             ],
           ),
         ),

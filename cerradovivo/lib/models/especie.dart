@@ -5,6 +5,7 @@ class Especie {
   final String nomeCientifico;
   final TipoEspecie tipo;
   final String status;
+  final String familia;
   final String descricao;
 
   const Especie({
@@ -12,6 +13,7 @@ class Especie {
     required this.nomeCientifico,
     required this.tipo,
     required this.status,
+    required this.familia,
     required this.descricao,
   });
 
