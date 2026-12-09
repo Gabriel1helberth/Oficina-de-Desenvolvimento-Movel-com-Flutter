@@ -10,9 +10,7 @@ class CerradoVivoApp extends StatelessWidget {
       title: 'Cerrado Vivo',
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(
-          seedColor: Colors.green,
-        ),
+        colorScheme: ColorScheme.fromSeed(seedColor: Colors.green),
       ),
       home: const HomePage(),
     );
