@@ -1,12 +1,11 @@
 import 'dart:convert';
 import 'package:http/http.dart' as http;
-import 'package:cerradovivo/models/clima.dart';
 
 class ClimaService {
   // Padrão Brasília-DF
-  Future<Clima> buscar({
-    double latitude = -15.78,
-    double longitude = -47.93,
+  Future<Map<String, dynamic>> buscar({
+    required double latitude, 
+    required double longitude,
   }) async {
     final uri = Uri.https('api.open-meteo.com', '/v1/forecast', {
       'latitude': latitude.toString(),
@@ -17,8 +16,8 @@ class ClimaService {
 
     final response = await http.get(uri).timeout(const Duration(seconds: 10));
     if (response.statusCode != 200) {
-      throw Exception('($response.statusCode) - Falha ao buscar clima.');
+      throw Exception('(${response.statusCode}) - Falha ao buscar clima.');
     }
-    return Clima.fromJson(jsonDecode(response.body) as Map<String, dynamic>);
+    return jsonDecode(response.body);
   }
 }

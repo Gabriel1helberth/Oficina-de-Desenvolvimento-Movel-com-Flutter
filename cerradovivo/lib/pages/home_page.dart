@@ -6,7 +6,6 @@ import 'package:cerradovivo/pages/clima_page.dart';
 
 class HomePage extends StatelessWidget {
   const HomePage({super.key});
-
   void _abrir(BuildContext context, Widget pagina) {
     Navigator.push(context, MaterialPageRoute(builder: (_) => pagina));
   }
@@ -22,28 +21,13 @@ class HomePage extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               const SizedBox(height: 24),
-              const Icon(Icons.park, size: 96, color: Color.fromARGB(255, 4, 222, 11)),
-              const SizedBox(height: 8),
+              const Icon(Icons.park, size: 96, color: Color(0xFF6B8E23)),
+              const SizedBox(height: 16),
               Text(
-                'Conheça o Cerrado e suas espécies',
+                'A savana mais biodiversa do mundo e berço das águas do Brasil',
                 style: Theme.of(context).textTheme.headlineSmall,
                 textAlign: TextAlign.center,
               ),
-              const SizedBox(height: 8),
-              Text(
-                'O Cerrado é o segundo maior bioma do Brasil, com uma biodiversidade única e ameaçada. Explore as espécies de fauna e flora que habitam essa região e descubra a importância de sua preservação.',
-                style: Theme.of(context).textTheme.bodyMedium,
-                textAlign: TextAlign.center,
-              ),
-              const Row(
-              children: [
-                Expanded(child: _Destaque(valor: '2º', legenda: 'maior bioma\ndo Brasil')),
-                SizedBox(width: 8),
-                Expanded(child: _Destaque(valor: '5%', legenda: 'da biodiversidade\ndo planeta')),
-                SizedBox(width: 8),                                              
-                Expanded(child: _Destaque(valor: '+12 mil', legenda: 'espécies de\nplantas')), 
-              ],
-            ),
               const Spacer(),
               FilledButton.icon(
                 onPressed: () => _abrir(context, const EspeciesPage()),
@@ -51,7 +35,7 @@ class HomePage extends StatelessWidget {
                 label: const Text('Explorar espécies'),
               ),
               const SizedBox(height: 12),
-              FilledButton.icon(
+              FilledButton.tonalIcon(
                 onPressed: () => _abrir(context, const NovoAvistamentoPage()),
                 icon: const Icon(Icons.add_location_alt),
                 label: const Text('Registrar avistamento'),
@@ -59,10 +43,9 @@ class HomePage extends StatelessWidget {
               const SizedBox(height: 12),
               OutlinedButton.icon(
                 onPressed: () => _abrir(context, const MeusAvistamentosPage()),
-                icon: const Icon(Icons.list),
+                icon: const Icon(Icons.list_alt),
                 label: const Text('Meus avistamentos'),
               ),
-              
               const SizedBox(height: 12),
               OutlinedButton.icon(
                 onPressed: () => _abrir(context, const ClimaPage()),
@@ -72,48 +55,6 @@ class HomePage extends StatelessWidget {
             ],
           ),
         ),
-      ),
-    );
-  }
-}
-// Nova classe Destaque
-class _Destaque extends StatelessWidget {
-  final String valor;
-  final String legenda;
-
-  const _Destaque({required this.valor, required this.legenda});
-
-  @override
-  Widget build(BuildContext context) {
-    final cores = Theme.of(context).colorScheme;
-    final textos = Theme.of(context).textTheme;
-
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
-      decoration: BoxDecoration(
-        color: cores.secondaryContainer,
-        borderRadius: BorderRadius.circular(12),
-      ),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Text(
-            valor,
-            style: textos.titleMedium?.copyWith(
-              color: cores.onSecondaryContainer,
-              fontWeight: FontWeight.w700,
-            ),
-          ),
-          const SizedBox(height: 2),
-          Text(
-            legenda,
-            textAlign: TextAlign.center,
-            // Texto em negrito para as infromações em destaque
-            style: const TextStyle(
-              fontWeight: FontWeight.bold,
-            ),
-          ),
-        ],
       ),
     );
   }

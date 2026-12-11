@@ -12,11 +12,67 @@ class NovoAvistamentoPage extends StatefulWidget {
   State<NovoAvistamentoPage> createState() => _NovoAvistamentoPageState();
 }
 
+class DatePicker extends StatefulWidget {
+  const DatePicker({super.key});
+
+  @override
+  State<DatePicker> createState() => _DatePickerState();
+}
+
+class _DatePickerState extends State<DatePicker> {
+  DateTime? selectedDate;
+
+  Future<void> _selectDate() async {
+    final DateTime? pickedDate = await showDatePicker(
+      context: context,
+      initialDate: DateTime(2026, 1, 1),
+      firstDate: DateTime(2026),
+      lastDate: DateTime(2027),
+    );
+
+    setState(() {
+      selectedDate = pickedDate;
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Text(
+          selectedDate != null
+              ? '${selectedDate!.day}/${selectedDate!.month}/${selectedDate!.year}'
+              : 'Data não selecionada',
+        ),
+        OutlinedButton(
+          onPressed: _selectDate,
+          child: const Text('Selecione a data'),
+        ),
+      ],
+    );
+  }
+}
+
 class _NovoAvistamentoPageState extends State<NovoAvistamentoPage> {
   final _formKey = GlobalKey<FormState>();
   final _localCtrl = TextEditingController();
   final _qtdCtrl = TextEditingController(text: '1');
   Especie? _especie;
+  DateTime? selectedDate;
+
+  Future<void> _selectDate() async {
+    final pickedDate = await showDatePicker(
+      context: context,
+      initialDate: selectedDate ?? DateTime(2026, 12, 11),
+      firstDate: DateTime(2026),
+      lastDate: DateTime(2040),
+    );
+
+    if (pickedDate != null) {
+      setState(() => selectedDate = pickedDate);
+    }
+  }
 
   @override
   void dispose() {
@@ -28,13 +84,13 @@ class _NovoAvistamentoPageState extends State<NovoAvistamentoPage> {
   void _salvar() {
     if (!_formKey.currentState!.validate()) return;
     context.read<AvistamentoProvider>().adicionar(
-          Avistamento(
-            especie: _especie!,
-            quantidade: int.parse(_qtdCtrl.text),
-            local: _localCtrl.text.trim(),
-            data: DateTime.now(),
-          ),
-        );
+      Avistamento(
+        especie: _especie!,
+        quantidade: int.parse(_qtdCtrl.text),
+        local: _localCtrl.text.trim(),
+        data: DateTime.now(),
+      ),
+    );
     Navigator.pop(context);
   }
 
@@ -78,6 +134,21 @@ class _NovoAvistamentoPageState extends State<NovoAvistamentoPage> {
               onPressed: _salvar,
               icon: const Icon(Icons.save),
               label: const Text('Salvar'),
+            ),
+            Column(
+              mainAxisSize: .min,
+              spacing: 20,
+              children: <Widget>[
+                Text(
+                  selectedDate != null
+                      ? '${selectedDate!.day}/${selectedDate!.month}/${selectedDate!.year}'
+                      : 'Data não selecionada',
+                ),
+                OutlinedButton(
+                  onPressed: _selectDate,
+                  child: const Text('Selecione a data'),
+                ),
+              ],
             ),
           ],
         ),

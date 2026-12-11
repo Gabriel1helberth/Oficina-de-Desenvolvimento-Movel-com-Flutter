@@ -1,16 +1,14 @@
-// Teste básico de widget do app Cerrado Vivo.
-
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-
-import 'package:cerradovivo/app.dart';
+import 'package:cerradovivo/pages/home_page.dart';
 
 void main() {
-  testWidgets('Home mostra o título e o ícone do Cerrado', (WidgetTester tester) async {
-    await tester.pumpWidget(const CerradoVivoApp());
+  testWidgets('Tela incial exibe titulo e botões', (WidgetTester tester) async {
+    await tester.pumpWidget(const MaterialApp(home: HomePage()));
 
     expect(find.text('Cerrado Vivo'), findsOneWidget);
-    expect(find.text('Conheça o Cerrado e suas espécies'), findsOneWidget);
-    expect(find.byIcon(Icons.park), findsOneWidget);
+    expect(find.text('Explorar espécies'), findsOneWidget);
+    expect(find.text('Registrar avistamento'), findsOneWidget);
+    expect(find.text('Clima e umidade'), findsOneWidget);
   });
 }

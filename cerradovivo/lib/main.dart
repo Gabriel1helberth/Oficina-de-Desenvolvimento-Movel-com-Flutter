@@ -14,5 +14,5 @@ void main() {
       ],
       child: const CerradoVivoApp(),
     ),
-  );  
+  ); 
 }
