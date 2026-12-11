@@ -1,6 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:cerradovivo/models/especie.dart';
 import 'package:cerradovivo/widgets/status_chip.dart';
+import 'package:provider/provider.dart';
+import 'package:cerradovivo/providers/favoritos_provider.dart';
 
 class DetalheEspeciePage extends StatelessWidget {
   final Especie especie;
@@ -11,9 +13,23 @@ class DetalheEspeciePage extends StatelessWidget {
   Widget build(BuildContext context) {
     final fauna = especie.tipo == TipoEspecie.fauna;
     final textos = Theme.of(context).textTheme;
+    final favoritos = context.watch<FavoritosProvider>();
+    final favorito = favoritos.isFavorito(especie.nomeCientifico);
     
     return Scaffold(
-      appBar: AppBar(title: Text(especie.nome)),
+      appBar: AppBar(
+        title: Text(especie.nome),
+        actions: [
+          IconButton(
+            tooltip: favorito ? 'Remover dos favoritos' : 'Adiconar aos favoritos',
+            icon: Icon(
+              favorito ? Icons.favorite : Icons.favorite_border,
+              color: favorito ? Colors.red : null,
+            ),
+            onPressed: () => favoritos.alternar(especie.nomeCientifico),
+          ),
+        ],
+        ),
       body: ListView(
         padding: const EdgeInsets.all(24),
         children: [

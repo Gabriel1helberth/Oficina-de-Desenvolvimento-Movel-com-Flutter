@@ -8,8 +8,6 @@ import 'package:cerradovivo/providers/avistamento_provider.dart';
 class MeusAvistamentosPage extends StatelessWidget {
   const MeusAvistamentosPage({super.key});
 
-  // Remove o avistamento do provider e avisa o usuário.
-  // Usado tanto pelo gesto de deslizar quanto pelo botão de lixeira.
   void _remover(BuildContext context, Avistamento avistamento) {
     context.read<AvistamentoProvider>().remover(avistamento);
     ScaffoldMessenger.of(context)
@@ -39,8 +37,6 @@ class MeusAvistamentosPage extends StatelessWidget {
               itemBuilder: (_, index) {
                 final avistamento = itens[index];
                 return Dismissible(
-                  // ObjectKey usa a identidade do objeto: cada avistamento
-                  // tem uma chave única, mesmo com dados repetidos.
                   key: ObjectKey(avistamento),
                   direction: DismissDirection.endToStart,
                   background: Container(

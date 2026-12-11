@@ -1,4 +1,3 @@
-// avistamento.dart
 import 'package:cerradovivo/models/especie.dart';
 class Avistamento {
   final Especie especie;
