@@ -39,7 +39,7 @@ class HomePage extends StatelessWidget {
               children: [
                 Expanded(child: _Destaque(valor: '2º', legenda: 'maior bioma\ndo Brasil')),
                 SizedBox(width: 8),
-                Expanded(child: _Destaque(valor: '~5%', legenda: 'da biodiversidade\ndo planeta')),
+                Expanded(child: _Destaque(valor: '5%', legenda: 'da biodiversidade\ndo planeta')),
                 SizedBox(width: 8),                                              
                 Expanded(child: _Destaque(valor: '+12 mil', legenda: 'espécies de\nplantas')), 
               ],
@@ -68,19 +68,6 @@ class HomePage extends StatelessWidget {
                 onPressed: () => _abrir(context, const ClimaPage()),
                 icon: const Icon(Icons.water_drop),
                 label: const Text('Clima e umidade'),
-              ),
-              // Animação simples para o cabeçalho
-              TweenAnimationBuilder<double>(
-                tween: Tween(begin: 0, end: 1),
-                duration: const Duration(milliseconds: 600),
-                builder: (context, v, child) => Opacity(
-                  opacity: v,
-                  child: Transform.translate(
-                    offset: Offset(0, 20 * (1 - v)),
-                    child: child,
-                  ),
-                ),
-                child: const SizedBox.shrink(),
               ),
             ],
           ),
